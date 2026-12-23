@@ -1,5 +1,5 @@
-<!doctype html><html lang="ar-MA" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المكتبة</title>
-<style>body{background:#080510;color:#fff;font:16px/1.7 system-ui;max-width:760px;margin:auto;padding:12px}a{color:#D9B3FF}div{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}img,video,audio{width:100%}</style>
+<!doctype html><html lang="ar-MA" dir="rtl"><meta charset="utf-8"><meta property="og:image" content="https://lpolvo.github.io/what-about-bdarija/assets/images/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المكتبة</title>
+<link rel="stylesheet" href="css/studio.css">
 <a href="creator.html">رجع للاستوديو</a><h2>خلفيات</h2><div id="bg"></div><h2>أصوات وموسيقى</h2><div id="audio"></div><h2>Overlays للفيديو</h2><p>حطهم فوق الفيديو ديالك بـblend mode سميتو Screen.</p><div id="overlays"></div>
 <script src="js/pack.js"></script><script>
 for(const [k,tag] of [['bg','img'],['audio','audio'],['overlays','video']])for(const n of PACK[k]){const f=document.createElement('figure');f.style.margin=0;const m=document.createElement(tag),a=document.createElement('a'),u=`assets/pack/${k}/${n}`;m.src=u;if(tag==='img')m.loading='lazy';else{m.controls=true;m.preload='none'}a.href=u;a.download=n;a.textContent='نزّل '+n;f.append(m,a);document.getElementById(k).append(f)}

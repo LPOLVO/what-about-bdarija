@@ -1,17 +1,7 @@
-<!doctype html><html lang="ar-MA" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>استوديو الإبداع</title>
-<style>
-body{margin:0;background:#080510;color:#fff;font:16px/1.7 system-ui;padding:12px;max-width:760px;margin:auto}
-a{color:#D9B3FF}h1{color:#FFD21F;margin:8px 0}
-nav,.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-button,input,select,textarea{font:inherit;background:#160B20;color:#fff;border:1px solid #8B2BE2;border-radius:10px;padding:8px 12px;max-width:100%;box-sizing:border-box}
-button[aria-selected=true]{background:#8B2BE2}textarea{width:100%;min-height:220px}
-article{border-inline-start:3px solid #FFD21F;padding:4px 10px;margin:10px 0;background:#160B20}
-canvas{width:100%;max-height:65vh;object-fit:contain;touch-action:none;background:#000}
-.spot{outline:3px solid #FFD21F;box-shadow:0 0 0 9999px #000b;position:relative;z-index:5}
-#tour{position:fixed;inset:auto 8px 8px;background:#160B20;border:1px solid #FFD21F;border-radius:12px;padding:12px;z-index:9}
-</style>
-<a href="index.html">رجع للرئيسية</a><h1>استوديو الإبداع</h1><button id="help">وريني كيفاش</button>
-<nav id="tabs"><button data-t="ideas">أفكار</button><button data-t="titles">عناوين</button><button data-t="script">سكريبت</button><button data-t="image">صورة</button></nav>
+<!doctype html><html lang="ar-MA" dir="rtl"><meta charset="utf-8"><meta property="og:image" content="https://lpolvo.github.io/what-about-bdarija/assets/images/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width,initial-scale=1"><title>استوديو الإبداع</title>
+<meta property="og:title" content="استوديو الإبداع | What About Bdarija"><meta property="og:description" content="أفكار، عناوين، سكريبت وتصميم بالدارجة"><meta property="og:type" content="website"><link rel="stylesheet" href="css/studio.css">
+<a href="index.html">رجع للرئيسية</a><img class="hero" src="assets/images/studio_hero.webp" width="1200" height="675" alt="What About Bdarija"><h1>استوديو الإبداع</h1><button id="help">وريني كيفاش</button>
+<nav id="tabs"><button data-t="ideas"><i>💡</i>أفكار</button><button data-t="titles"><i>✏️</i>عناوين</button><button data-t="script"><i>🎬</i>سكريبت</button><button data-t="image"><i>🖼️</i>صورة</button></nav>
 <section id="ideas"><div class="row"><input id="q" placeholder="قلب على فكرة"><button id="rnd">فكرة عشوائية</button></div><div id="list"></div></section>
 <section id="titles"><div class="row"><input id="topic" placeholder="الموضوع ديالك"><button id="mk">صاوب عناوين</button></div><div id="out"></div></section>
 <section id="script"><textarea id="txt"></textarea><p id="count"></p><button id="dl">نزّل TXT</button></section>
@@ -24,7 +14,7 @@ canvas{width:100%;max-height:65vh;object-fit:contain;touch-action:none;backgroun
 <script>
 const $=i=>document.getElementById(i),get=k=>{try{return localStorage[k]}catch{}},put=(k,v)=>{try{localStorage[k]=v}catch{}};
 function tab(n){for(const b of $('tabs').children){const on=b.dataset.t===n;b.setAttribute('aria-selected',on);$(b.dataset.t).hidden=!on}}
-$('tabs').onclick=e=>e.target.dataset.t&&tab(e.target.dataset.t);
+$('tabs').onclick=e=>{const b=e.target.closest('button');b&&tab(b.dataset.t)};
 // [عنوان, Hook, مدة]
 const I=[
 ['علاش السما زرقا؟','واش بصح السما عندها لون؟','30s'],
