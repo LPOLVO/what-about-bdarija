@@ -1,0 +1,71 @@
+<!doctype html><html lang="ar-MA" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>استوديو الإبداع</title>
+<style>
+body{margin:0;background:#080510;color:#fff;font:16px/1.7 system-ui;padding:12px;max-width:760px;margin:auto}
+a{color:#D9B3FF}h1{color:#FFD21F;margin:8px 0}
+nav,.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+button,input,select,textarea{font:inherit;background:#160B20;color:#fff;border:1px solid #8B2BE2;border-radius:10px;padding:8px 12px;max-width:100%;box-sizing:border-box}
+button[aria-selected=true]{background:#8B2BE2}textarea{width:100%;min-height:220px}
+article{border-inline-start:3px solid #FFD21F;padding:4px 10px;margin:10px 0;background:#160B20}
+canvas{width:100%;max-height:65vh;object-fit:contain;touch-action:none;background:#000}
+.spot{outline:3px solid #FFD21F;box-shadow:0 0 0 9999px #000b;position:relative;z-index:5}
+#tour{position:fixed;inset:auto 8px 8px;background:#160B20;border:1px solid #FFD21F;border-radius:12px;padding:12px;z-index:9}
+</style>
+<a href="index.html">رجع للرئيسية</a><h1>استوديو الإبداع</h1><button id="help">وريني كيفاش</button>
+<nav id="tabs"><button data-t="ideas">أفكار</button><button data-t="titles">عناوين</button><button data-t="script">سكريبت</button><button data-t="image">صورة</button></nav>
+<section id="ideas"><div class="row"><input id="q" placeholder="قلب على فكرة"><button id="rnd">فكرة عشوائية</button></div><div id="list"></div></section>
+<section id="titles"><div class="row"><input id="topic" placeholder="الموضوع ديالك"><button id="mk">صاوب عناوين</button></div><div id="out"></div></section>
+<section id="script"><textarea id="txt"></textarea><p id="count"></p><button id="dl">نزّل TXT</button></section>
+<section id="image"><div class="row"><select id="size"><option value="1080x1920">9:16</option><option value="1080x1080">1:1</option><option value="1080x1350">4:5</option><option value="1920x1080">16:9</option></select><label>الخلفية <input type="color" id="bg" value="#160B20"></label><button id="add">زيد نص</button><label>زيد تصويرة <input type="file" id="file" accept="image/*"></label></div>
+<canvas id="cv"></canvas>
+<div class="row"><input id="t" placeholder="النص"><input type="color" id="c" value="#FFD21F"><select id="f"><option>system-ui</option><option>serif</option><option>Impact</option><option>monospace</option><option>cursive</option></select></div>
+<div class="row"><label>الحجم <input type="range" id="s" min="20" max="1600"></label><label>الدوران <input type="range" id="r" min="-180" max="180"></label><label>التوهج <input type="range" id="g" min="0" max="80"></label><label>ضبابية <input type="range" id="b" min="0" max="30"></label></div>
+<div class="row"><button id="up">طلّعو لفوق</button><button id="del">مسح</button><button id="png">نزّل PNG</button></div></section>
+<div id="tour" hidden><p id="say"></p><button id="next">التالي</button> <button id="skip">سالي</button></div>
+<script>
+const $=i=>document.getElementById(i),get=k=>{try{return localStorage[k]}catch{}},put=(k,v)=>{try{localStorage[k]=v}catch{}};
+function tab(n){for(const b of $('tabs').children){const on=b.dataset.t===n;b.setAttribute('aria-selected',on);$(b.dataset.t).hidden=!on}}
+$('tabs').onclick=e=>e.target.dataset.t&&tab(e.target.dataset.t);
+// [عنوان, Hook, مدة]
+const I=[
+['علاش السما زرقا؟','واش بصح السما عندها لون؟','30s'],
+['كيفاش كيعرف التليفون فين نتا','بلا ما تقول ليه، عارف بلاصتك','60s'],
+['قصة الزليج المغربي','كل قطعة تقطعات باليد','60s'],
+['علاش كننساو الأحلام','حلمتي البارح، شنو شفتي؟','45s'],
+['يوم فالفضاء','كيفاش كتنعس بلا جاذبية؟','60s'],
+['أقدم جامعة فالعالم ففاس','القرويين، شكون أسسها؟','60s'],
+['كيفاش كتخدم قاعدة offside','القاعدة اللي كتنوض الصداع','30s'],
+['أتاي من الغابة للصينية','منين جانا أتاي؟','45s'],
+['تحدي: فيديو بلقطة وحدة','بلا مونتاج، واش تقدر؟','30s'],
+['كيفاش كيتعلم AI','واش كيفهم ولا كيخمن؟','60s'],
+['علاش البحر مالح','منين جا هاد الملح كامل؟','30s'],
+['حيل الدماغ فالتسوق','علاش 99 درهم ماشي 100؟','45s']];
+const copy=t=>navigator.clipboard?.writeText(t);
+function card(t,sub,box){const a=document.createElement('article');a.innerHTML='<b></b><div></div><button>نسخ</button> <button>حطها فالسكريبت</button>';a.children[0].textContent=t;a.children[1].textContent=sub;a.children[2].onclick=()=>copy(t);a.children[3].onclick=()=>{$('txt').value+=`${t}\nالبداية: ${sub}\nالوسط: \nالنهاية: \n\n`;count();tab('script')};box.append(a)}
+function show(a){$('list').textContent='';a.forEach(i=>card(i[0],i[1]+' ('+i[2]+')',$('list')))}
+$('q').oninput=()=>show(I.filter(i=>(i[0]+i[1]).includes($('q').value)));
+$('rnd').onclick=()=>show([I[Math.random()*I.length|0]]);
+$('mk').onclick=()=>{const x=$('topic').value.trim();if(!x)return;$('out').textContent='';[`السر اللي ورا ${x}`,`واش بصح كتعرف ${x}؟`,`${x}: الشرح من الأول`,`قصة ${x} كيفاش بدات`,`3 حوايج على ${x}`].forEach(t=>card(t,'',$('out')))};
+function count(){const v=$('txt').value,n=v.trim()?v.trim().split(/\s+/).length:0;$('count').textContent=`${n} كلمة، تقريبا ${Math.ceil(n/2.3)} ثانية`;put('script',v)}
+$('txt').value=get('script')||'';$('txt').oninput=count;
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
+$('dl').onclick=()=>save(new Blob([$('txt').value]),'script.txt');
+const cv=$('cv'),x=cv.getContext('2d');let L=[],sel=null;
+function box(l){x.font=`bold ${l.s}px ${l.f}`;return l.img?[l.s,l.s*l.img.height/l.img.width]:[x.measureText(l.t).width,l.s*1.3]}
+function draw(mark=true){x.fillStyle=$('bg').value;x.fillRect(0,0,cv.width,cv.height);for(const l of L){x.save();const[w,h]=box(l);x.translate(l.x,l.y);x.rotate(l.r*Math.PI/180);x.filter=`blur(${l.b}px)`;x.shadowColor=l.c;x.shadowBlur=l.g;if(l.img)x.drawImage(l.img,-w/2,-h/2,w,h);else{x.fillStyle=l.c;x.textAlign='center';x.textBaseline='middle';x.fillText(l.t,0,0)}if(mark&&l===sel){x.filter='none';x.shadowBlur=0;x.strokeStyle='#D9B3FF';x.lineWidth=4;x.strokeRect(-w/2,-h/2,w,h)}x.restore()}}
+function pick(l){sel=l;if(l)for(const k of['t','c','f','s','r','g','b'])$(k).value=l[k];draw()}
+function add(o){const l={t:'كتب هنا',c:'#FFD21F',f:'system-ui',s:100,r:0,g:0,b:0,x:cv.width/2,y:cv.height/2,...o};L.push(l);pick(l)}
+for(const k of['t','c','f','s','r','g','b'])$(k).oninput=e=>{if(sel){sel[k]=e.target.value;draw()}};
+function resize(){[cv.width,cv.height]=$('size').value.split('x').map(Number);draw()}
+$('size').onchange=resize;$('bg').oninput=()=>draw();$('add').onclick=()=>add({});
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image;img.onload=()=>add({img,s:cv.width*.7});img.src=URL.createObjectURL(f)};
+const pos=e=>{const r=cv.getBoundingClientRect(),k=Math.min(r.width/cv.width,r.height/cv.height);return[(e.clientX-r.left-(r.width-cv.width*k)/2)/k,(e.clientY-r.top-(r.height-cv.height*k)/2)/k]};
+let drag;cv.onpointerdown=e=>{const[a,b]=pos(e),l=[...L].reverse().find(l=>{const[w,h]=box(l);return Math.abs(a-l.x)<w/2&&Math.abs(b-l.y)<h/2});pick(l||null);if(l){drag=[a-l.x,b-l.y];cv.setPointerCapture(e.pointerId)}};
+cv.onpointermove=e=>{if(drag){const[a,b]=pos(e);sel.x=a-drag[0];sel.y=b-drag[1];draw()}};cv.onpointerup=cv.onpointercancel=()=>drag=null;
+$('up').onclick=()=>{if(sel){const i=L.indexOf(sel);L.splice(i,1);L.splice(i+1,0,sel);draw()}};
+$('del').onclick=()=>{L=L.filter(l=>l!==sel);pick(null)};
+$('png').onclick=()=>{draw(false);cv.toBlob(b=>{save(b,'design.png');draw()})};
+const T=[['ideas','list','هنا كتلقى أفكار. قلب ولا ختار عشوائي.'],['titles','topic','كتب الموضوع وصاوب منو عناوين.'],['script','txt','هنا كتكتب السكريبت، وكيبقى محفوظ فالتليفون.'],['image','cv','هنا التصميم: زيد نص ولا تصويرة وجرها بصبعك.'],['image','png','ملي تسالي، نزّل PNG.']];let n=0,el;
+function step(){el?.classList.remove('spot');if(n>=T.length){$('tour').hidden=true;put('tour',1);return}const[t,id,say]=T[n];tab(t);el=$(id);if(id==='list')el=$('q');el.classList.add('spot');el.scrollIntoView({block:'center'});$('say').textContent=`${n+1}/${T.length}. ${say}`;$('tour').hidden=false}
+$('help').onclick=()=>{n=0;step()};$('next').onclick=()=>{n++;step()};$('skip').onclick=()=>{n=T.length;step()};
+show(I);count();resize();tab('ideas');if(!get('tour'))step();
+</script>

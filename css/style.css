@@ -123,3 +123,4 @@ html{overflow-x:clip}main{overflow-x:clip}main>.marquee{margin-inline:-1.2rem}
 .tip{position:fixed;left:1rem;right:1rem;bottom:6rem;max-width:420px;margin:auto;z-index:45;background:var(--d);border:2px solid var(--p);border-radius:18px;padding:1rem;text-align:center}
 main:has(.spot){animation:none;overflow:visible}
 input[hidden]{display:none!important}
+#intro video{mix-blend-mode:screen}
