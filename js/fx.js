@@ -10,9 +10,12 @@
   size(); addEventListener("resize", size);
   const col = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const crown = new Path2D("M-10 8L-12 -8L-5 -1L0 -11L5 -1L12 -8L10 8Z");
-  const dots = Array.from({ length: 55 }, (_, i) => ({ x: Math.random(), y: Math.random(), r: Math.random() * 2 + 1, v: Math.random() * .0007 + .0002, crown: i % 9 === 0 }));
+  const dots = Array.from({ length: 28 }, (_, i) => ({ x: Math.random(), y: Math.random(), r: Math.random() * 2 + 1, v: Math.random() * .0007 + .0002, crown: i % 9 === 0 }));
   let t = 0;
-  (function draw() {
+  let last = 0;
+  (function draw(now = 0) {
+    if (!still && now - last < 33) return requestAnimationFrame(draw);
+    last = now;
     const w = c.width, h = c.height;
     g.clearRect(0, 0, w, h);
     t += .004;
