@@ -49,9 +49,9 @@ function count(){const v=$('txt').value,n=v.trim()?v.trim().split(/\s+/).length:
 $('txt').value=get('script')||'';$('txt').oninput=count;
 function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
 $('dl').onclick=()=>save(new Blob([$('txt').value]),'script.txt');
-const cv=$('cv'),x=cv.getContext('2d');let L=[],sel=null;
+const cv=$('cv'),x=cv.getContext('2d');let L=[],sel=null,bgImg=null;
 function box(l){x.font=`bold ${l.s}px ${l.f}`;return l.img?[l.s,l.s*l.img.height/l.img.width]:[x.measureText(l.t).width,l.s*1.3]}
-function draw(mark=true){x.fillStyle=$('bg').value;x.fillRect(0,0,cv.width,cv.height);for(const l of L){x.save();const[w,h]=box(l);x.translate(l.x,l.y);x.rotate(l.r*Math.PI/180);x.filter=`blur(${l.b}px)`;x.shadowColor=l.c;x.shadowBlur=l.g;if(l.img)x.drawImage(l.img,-w/2,-h/2,w,h);else{x.fillStyle=l.c;x.textAlign='center';x.textBaseline='middle';x.fillText(l.t,0,0)}if(mark&&l===sel){x.filter='none';x.shadowBlur=0;x.strokeStyle='#D9B3FF';x.lineWidth=4;x.strokeRect(-w/2,-h/2,w,h)}x.restore()}}
+function draw(mark=true){x.fillStyle=$('bg').value;x.fillRect(0,0,cv.width,cv.height);if(bgImg){const k=Math.max(cv.width/bgImg.width,cv.height/bgImg.height),w=bgImg.width*k,h=bgImg.height*k;x.drawImage(bgImg,(cv.width-w)/2,(cv.height-h)/2,w,h)}for(const l of L){x.save();const[w,h]=box(l);x.translate(l.x,l.y);x.rotate(l.r*Math.PI/180);x.filter=`blur(${l.b}px)`;x.shadowColor=l.c;x.shadowBlur=l.g;if(l.img)x.drawImage(l.img,-w/2,-h/2,w,h);else{x.fillStyle=l.c;x.textAlign='center';x.textBaseline='middle';x.fillText(l.t,0,0)}if(mark&&l===sel){x.filter='none';x.shadowBlur=0;x.strokeStyle='#D9B3FF';x.lineWidth=4;x.strokeRect(-w/2,-h/2,w,h)}x.restore()}}
 function pick(l){sel=l;if(l)for(const k of['t','c','f','s','r','g','b'])$(k).value=l[k];draw()}
 function add(o){const l={t:'كتب هنا',c:'#FFD21F',f:'system-ui',s:100,r:0,g:0,b:0,x:cv.width/2,y:cv.height/2,...o};L.push(l);pick(l)}
 for(const k of['t','c','f','s','r','g','b'])$(k).oninput=e=>{if(sel){sel[k]=e.target.value;draw()}};
@@ -69,3 +69,4 @@ function step(){el?.classList.remove('spot');if(n>=T.length){$('tour').hidden=tr
 $('help').onclick=()=>{n=0;step()};$('next').onclick=()=>{n++;step()};$('skip').onclick=()=>{n=T.length;step()};
 show(I);count();resize();tab('ideas');if(!get('tour'))step();
 </script>
+<script src="js/pack.js"></script><script src="js/pack-editor.js"></script>
