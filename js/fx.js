@@ -55,12 +55,12 @@
   // الانترو
   if (get("intro")) return;
   const intro = make("div", { id: "intro" });
-  const word = [..."What About Bdarija"].map((ch, n) => `<span style="animation-delay:${.5 + n * .06}s">${ch}</span>`).join("");
-  intro.innerHTML = `<i class="half l"></i><i class="half r"></i><div class="rings"><i></i><i></i><i></i></div>
-    <svg viewBox="0 0 120 70" aria-hidden="true"><path pathLength="1" d="M15 62L6 12l32 24L60 5l22 31 32-24-9 50Z"/></svg>
-    <img src="assets/brand/mascot.webp" alt=""><div class="word">${word}</div><div id="load"><b></b></div>
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.vendor || "").includes("Apple");
+  const still5 = '<img class="reveal5" src="assets/animations/logo-static.webp" alt="What About Bdarija">';
+  intro.innerHTML = `<i class="half l"></i><i class="half r"></i>${ios || still ? still5 : '<video class="reveal5" src="assets/animations/logo-intro.webm" autoplay muted playsinline aria-label="What About Bdarija"></video>'}
     <button class="btn" data-m="on">دخل بالموسيقى</button>
     <button class="btn ghost" data-m="off">دخل بلا صوت</button>`;
+  intro.querySelector("video")?.addEventListener("error", e => e.target.outerHTML = still5);
   document.documentElement.style.overflow = "hidden";
   intro.onclick = e => {
     const m = e.target.dataset.m; if (!m) return;

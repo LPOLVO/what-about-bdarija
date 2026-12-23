@@ -114,3 +114,12 @@ body{font-family:Cairo,Tahoma,sans-serif}h1,h2,h3{font-family:Cairo,Tahoma,sans-
 .tag{display:inline-block;border:1px solid var(--s);border-radius:99px;padding:0 .8rem;font-size:.8rem;color:var(--s)}.tag.on{background:var(--y);color:#111;border-color:var(--y)}
 .grid.small{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 html{overflow-x:clip}main{overflow-x:clip}main>.marquee{margin-inline:-1.2rem}
+
+#intro .reveal5{width:min(96vw,720px);max-height:60vh;object-fit:contain}
+.tools{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0;align-items:center}.tools button,.tools label,.tools select{background:var(--d);color:#fff;border:1px solid var(--p);border-radius:12px;padding:.4rem .8rem;font:inherit;font-size:.9rem;cursor:pointer}
+#ed{display:block;max-width:100%;max-height:60vh;margin:auto;touch-action:none;border:2px solid var(--p);background:repeating-conic-gradient(#333 0 25%,#222 0 50%) 0 0/20px 20px}
+#tray{display:flex;gap:.5rem;overflow-x:auto}#tray img{height:64px;cursor:pointer}
+.spot{position:relative;z-index:30;outline:3px solid var(--y);box-shadow:0 0 0 100vmax #000c,0 0 30px var(--p);border-radius:12px;background:var(--b)}
+.tip{position:fixed;left:1rem;right:1rem;bottom:6rem;max-width:420px;margin:auto;z-index:45;background:var(--d);border:2px solid var(--p);border-radius:18px;padding:1rem;text-align:center}
+main:has(.spot){animation:none;overflow:visible}
+input[hidden]{display:none!important}
