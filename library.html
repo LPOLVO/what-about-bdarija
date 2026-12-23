@@ -4,3 +4,4 @@
 <script src="js/pack.js"></script><script>
 for(const [k,tag] of [['bg','img'],['audio','audio'],['overlays','video']])for(const n of PACK[k]){const f=document.createElement('figure');f.style.margin=0;const m=document.createElement(tag),a=document.createElement('a'),u=`assets/pack/${k}/${n}`;m.src=u;if(tag==='img')m.loading='lazy';else{m.controls=true;m.preload='none'}a.href=u;a.download=n;a.textContent='نزّل '+n;f.append(m,a);document.getElementById(k).append(f)}
 </script>
+<link rel="stylesheet" href="css/xmas.css"><script defer src="js/xmas.js"></script>
