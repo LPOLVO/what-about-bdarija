@@ -8,6 +8,7 @@
   const c = make("canvas", { id: "bg" }), g = c.getContext("2d");
   const size = () => { c.width = innerWidth; c.height = innerHeight; };
   size(); addEventListener("resize", size);
+  const col = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const crown = new Path2D("M-10 8L-12 -8L-5 -1L0 -11L5 -1L12 -8L10 8Z");
   const dots = Array.from({ length: 55 }, (_, i) => ({ x: Math.random(), y: Math.random(), r: Math.random() * 2 + 1, v: Math.random() * .0007 + .0002, crown: i % 9 === 0 }));
   let t = 0;
@@ -15,17 +16,17 @@
     const w = c.width, h = c.height;
     g.clearRect(0, 0, w, h);
     t += .004;
-    [[.2, .3, "#8b2be2"], [.8, .7, "#9c31d5"]].forEach(([x, y, col], i) => {
+    [[.2, .3, col("--p")], [.8, .7, col("--p")], [.5, .1, col("--y")]].forEach(([x, y, col], i) => {
       const px = w * (x + Math.sin(t + i * 3) * .2), py = h * (y + Math.cos(t * .8 + i) * .15);
       const glow = g.createRadialGradient(px, py, 0, px, py, w * .8);
-      glow.addColorStop(0, col + "55"); glow.addColorStop(1, col + "00");
+      glow.addColorStop(0, col + (i === 2 ? "22" : "66")); glow.addColorStop(1, col + "00");
       g.fillStyle = glow; g.fillRect(0, 0, w, h);
     });
     dots.forEach(d => {
       d.y -= d.v; if (d.y < -.05) d.y = 1.05;
       g.save(); g.translate(d.x * w + Math.sin(t * 3 + d.r * 9) * 12, d.y * h);
-      if (d.crown) { g.rotate(Math.sin(t * 4 + d.r) * .3); g.strokeStyle = "#ffd21f77"; g.lineWidth = 1.5; g.stroke(crown); }
-      else { g.fillStyle = "#d9b3ff99"; g.beginPath(); g.arc(0, 0, d.r, 0, 7); g.fill(); }
+      if (d.crown) { g.rotate(Math.sin(t * 4 + d.r) * .3); g.strokeStyle = col("--y") + "88"; g.lineWidth = 1.5; g.stroke(crown); }
+      else { g.fillStyle = col("--s") + "99"; g.beginPath(); g.arc(0, 0, d.r, 0, 7); g.fill(); }
       g.restore();
     });
     if (!still) requestAnimationFrame(draw);
@@ -51,10 +52,10 @@
   // الانترو
   if (get("intro")) return;
   const intro = make("div", { id: "intro" });
-  intro.innerHTML = `<div class="rings"><i></i><i></i><i></i></div>
+  const word = [..."What About Bdarija"].map((ch, n) => `<span style="animation-delay:${.5 + n * .06}s">${ch}</span>`).join("");
+  intro.innerHTML = `<i class="half l"></i><i class="half r"></i><div class="rings"><i></i><i></i><i></i></div>
     <svg viewBox="0 0 120 70" aria-hidden="true"><path pathLength="1" d="M15 62L6 12l32 24L60 5l22 31 32-24-9 50Z"/></svg>
-    <img src="assets/brand/mascot.webp" alt="What About Bdarija">
-    <p>طوّر المهارات ديالك</p>
+    <img src="assets/brand/mascot.webp" alt=""><div class="word">${word}</div><div id="load"><b></b></div>
     <button class="btn" data-m="on">دخل بالموسيقى</button>
     <button class="btn ghost" data-m="off">دخل بلا صوت</button>`;
   document.documentElement.style.overflow = "hidden";
@@ -64,4 +65,31 @@
     intro.classList.add("out"); document.documentElement.style.overflow = "";
     setTimeout(() => { intro.remove(); dispatchEvent(new Event("intro-done")); }, still ? 0 : 900);
   };
+})();
+
+(() => {
+  const root = document.documentElement, themes = ["royal", "gold", "ocean"];
+  let now = "royal"; try { now = localStorage.getItem("theme") || now; } catch {}
+  root.dataset.theme = now;
+  const b = Object.assign(document.createElement("button"), { id: "theme", type: "button", innerHTML: "<i></i>" });
+  b.setAttribute("aria-label", "بدل اللون");
+  b.onclick = () => { now = themes[(themes.indexOf(now) + 1) % 3]; root.dataset.theme = now; try { localStorage.setItem("theme", now); } catch {} };
+  document.querySelector(".menu").before(b);
+  const here = location.pathname.split("/").pop() || "index.html";
+  document.body.insertAdjacentHTML("beforeend", '<div id="bar"></div><div id="dock">' + [["index", "الرئيسية"], ["skills", "المهارات"], ["reels", "الريلز"], ["offer", "العرض"], ["contact", "تواصل"]].map(([p, t]) => `<a href="${p}.html"${here === p + ".html" ? " aria-current=page" : ""}>${t}</a>`).join("") + "</div>");
+  const bar = document.getElementById("bar");
+  const progress = () => bar.style.width = scrollY / Math.max(1, root.scrollHeight - innerHeight) * 100 + "%";
+  addEventListener("scroll", progress, { passive: true }); progress();
+  const io = new IntersectionObserver(list => list.forEach(e => e.isIntersecting && (e.target.classList.add("seen"), io.unobserve(e.target))));
+  document.querySelectorAll(".card, .panel, h2, .steps li").forEach(el => { el.classList.add("reveal"); io.observe(el); });
+  document.querySelectorAll(".card").forEach(c => {
+    c.onpointermove = e => { const r = c.getBoundingClientRect(); c.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 14 + "deg"); c.style.setProperty("--rx", (.5 - (e.clientY - r.top) / r.height) * 14 + "deg"); };
+    c.onpointerleave = () => { c.style.removeProperty("--rx"); c.style.removeProperty("--ry"); };
+  });
+  addEventListener("pointerdown", e => {
+    const t = e.target.closest(".btn"); if (!t) return;
+    const r = t.getBoundingClientRect(), s = document.createElement("span");
+    s.className = "ripple"; s.style.left = e.clientX - r.left + "px"; s.style.top = e.clientY - r.top + "px";
+    t.append(s); setTimeout(() => s.remove(), 600);
+  });
 })();
