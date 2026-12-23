@@ -45,5 +45,5 @@
   const start = () => { i = 0; show(); d.showModal(); };
   q("#tour").onclick = start;
   let seen; try { seen = localStorage.getItem("tour"); } catch {}
-  if (!seen) start();
+  if (!seen) document.getElementById("intro") || !sessionStorage.getItem("intro") ? addEventListener("intro-done", start, { once: true }) : start();
 })();
